@@ -47,17 +47,28 @@ function FloatingMascot() {
         const container = containerRef.current;
         if (!container) return undefined;
 
-        const rect = container.getBoundingClientRect();
-        const nextX = 16;
-        const nextY = Math.max(8, window.innerHeight - rect.height - 16);
-        setPosition(clampPosition(nextX, nextY));
-
-        const handleResize = () => {
+        // ฟังก์ชันอัปเดตตำแหน่งเมื่อขนาดเปลี่ยน (เช่น รูปโหลดเสร็จ)
+        const updatePosition = () => {
             setPosition((prev) => clampPosition(prev.x, prev.y));
         };
 
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
+        // เริ่มต้นด้วยตำแหน่งที่เหมาะสม
+        const rect = container.getBoundingClientRect();
+        const initialX = 16;
+        // ถ้ายังไม่มีความสูง (รูปยังไม่โหลด) ให้วางไว้สูงกว่าขอบล่างนิดหน่อย
+        const safeHeight = rect.height || 180; 
+        const initialY = Math.max(8, window.innerHeight - safeHeight - 80);
+        setPosition(clampPosition(initialX, initialY));
+
+        const resizeObserver = new ResizeObserver(updatePosition);
+        resizeObserver.observe(container);
+
+        window.addEventListener('resize', updatePosition);
+        
+        return () => {
+            resizeObserver.disconnect();
+            window.removeEventListener('resize', updatePosition);
+        };
     }, []);
 
     useEffect(() => {
