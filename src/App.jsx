@@ -5,13 +5,14 @@ import PreProblemView from './components/PreProblemView'
 import ProblemView from './components/ProblemView'
 import ConnectorView from './components/ConnectorView'
 import SolutionView from './components/SolutionView'
+import ExampleView from './components/ExampleView'
 import FeatureModal from './components/FeatureModal'
 import AnimatedBackground from './components/AnimatedBackground'
 import FloatingMascot from './components/FloatingMascot'
 import Navbar from './components/Navbar'
 
 function App() {
-  // states: 'home' -> 'pre-problem' -> 'problem' -> 'connector' -> 'solution'
+  // states: 'home' -> 'pre-problem' -> 'problem' -> 'connector' -> 'solution' -> 'example'
   const [state, setState] = useState('home') 
   const [activeFeature, setActiveFeature] = useState(null) // null | feature id
   const [theme, setTheme] = useState('light')
@@ -73,6 +74,14 @@ function App() {
             key="solution"
             onBack={() => setState('connector')}
             onNodeClick={(featureId) => setActiveFeature(featureId)}
+            onViewExample={() => setState('example')}
+          />
+        )}
+
+        {state === 'example' && (
+          <ExampleView
+            key="example"
+            onBack={() => setState('solution')}
           />
         )}
       </AnimatePresence>

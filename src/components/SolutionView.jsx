@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowLeft, Cloud } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Cloud, Eye } from 'lucide-react'
 import features from '../data/features'
 
 /* ─── Hierarchy Definition ─────────────────────────── */
@@ -40,7 +40,6 @@ const hierarchy = [
     angle: 202.5,
     radius: 380,
     children: [
-      { id: 'core_objects', angle: 165 },
       { id: 'lightning_ui', angle: 190 },
       { id: 'crmlifecycle', angle: 215 },
       { id: 'customization', angle: 240 }
@@ -131,7 +130,7 @@ function OrbitLines({ showPrimary, expandedPrimary }) {
 }
 
 /* ─── Main Component (UI คงเดิม) ──────────────────────────────────────────── */
-export default function SolutionView({ onBack, onNodeClick }) {
+export default function SolutionView({ onBack, onNodeClick, onViewExample }) {
   const [showPrimary, setShowPrimary] = useState(false)
   const [expandedPrimary, setExpandedPrimary] = useState({
     values: false, platform: false, adminsecurity: false, crmcore: false
@@ -263,6 +262,28 @@ export default function SolutionView({ onBack, onNodeClick }) {
           )}
         </AnimatePresence>
       </div>
+
+      {/* Floating View Example CTA */}
+      <motion.div
+        className="fixed bottom-8 right-8 z-[60]"
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.6, type: 'spring' }}
+      >
+        <motion.button
+          onClick={onViewExample}
+          className="relative group flex items-center gap-3 bg-gradient-to-r from-sf-blue to-cyan-500 text-white font-bold px-7 py-3.5 rounded-full shadow-2xl shadow-blue-500/30 hover:shadow-blue-500/50 overflow-hidden border-0 outline-none cursor-pointer"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+        >
+          <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0" />
+          <div className="relative z-10 flex items-center gap-3">
+            <Eye className="w-5 h-5" />
+            <span className="text-sm md:text-base">View Summary</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </div>
+        </motion.button>
+      </motion.div>
     </motion.div>
   )
 }

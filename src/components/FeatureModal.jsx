@@ -157,7 +157,7 @@ export default function FeatureModal({ featureId, onClose }) {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              {showExample ? 'Hide Example' : 'View Example'}
+              {showExample ? 'Hide Summary' : 'View Summary'}
               <PlayCircle className="w-4.5 h-4.5" />
             </motion.button>
           </div>
@@ -171,7 +171,7 @@ export default function FeatureModal({ featureId, onClose }) {
                 exit={{ opacity: 0, height: 0, marginTop: 0 }}
                 className="overflow-hidden"
               >
-                <div 
+                <div
                   className="p-5 rounded-2xl border"
                   style={{
                     background: `linear-gradient(135deg, ${feat.accentFrom}08, ${feat.accentTo}08)`,
@@ -179,21 +179,21 @@ export default function FeatureModal({ featureId, onClose }) {
                   }}
                 >
                   {feat.image ? (
-                    <motion.div 
+                    <motion.div
                       initial={{ opacity: 0, scale: 0.95 }}
                       animate={{ opacity: 1, scale: 1 }}
                       className="rounded-xl overflow-hidden shadow-lg border border-white/20"
                     >
-                      <img 
-                        src={feat.image} 
-                        alt={feat.title} 
+                      <img
+                        src={feat.image}
+                        alt={feat.title}
                         className="w-full h-auto object-contain bg-slate-50 dark:bg-slate-800"
                         loading="lazy"
                       />
                     </motion.div>
                   ) : (
                     <p className="text-sm text-sf-text-muted dark:text-gray-400 leading-relaxed">
-                      นี่คือพื้นที่สำหรับใส่ตัวอย่างการทำงานและประโยชน์ของ <strong>{feat.title}</strong> 
+                      นี่คือพื้นที่สำหรับใส่ตัวอย่างการทำงานและประโยชน์ของ <strong>{feat.title}</strong>
                       ช่วยให้ผู้ใช้งานเห็นภาพชัดเจนยิ่งขึ้นว่า {feat.title} ช่วยยกระดับการทำงานได้อย่างไร
                     </p>
                   )}
