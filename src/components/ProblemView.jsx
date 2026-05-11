@@ -23,8 +23,8 @@ const problems = [
     icon: FileWarning,
     before: 'ข้อมูลถูกจดในสมุด โพสต์อิต หรือซ่อนอยู่ในอีเมลส่วนตัว การทำงานพึ่งพาส่วนบุคคลมากเกินไป พอเซลส์คนเดิมไม่อยู่ ข้อมูลก็หายไปหมด',
     impact: 'ผู้บริหารตามยอดไม่ได้ Forecast ไม่แม่นยำ และต้องเริ่มต้นนับหนึ่งใหม่กับลูกค้าเดิม',
-    stat: '-40%',
-    statLabel: 'Sales Velocity'
+    stat: 'High',
+    statLabel: 'Risk Level'
   },
   {
     id: 'disconnected-service',
@@ -34,8 +34,8 @@ const problems = [
     icon: HeadsetIcon,
     before: 'Facebook, LINE, โทรศัพท์ แต่ละช่องทางทำงานแยกส่วนกัน ไม่มีศูนย์กลางที่เก็บประวัติการสนทนาของลูกค้าคนเดียวกัน',
     impact: 'ลูกค้าหงุดหงิด ประสบการณ์แย่ และมองว่าแบรนด์ไม่เป็นมืออาชีพ นำไปสู่การเปลี่ยนใจไปหาคู่แข่ง',
-    stat: '65%',
-    statLabel: 'Churn Risk'
+    stat: 'Medium',
+    statLabel: 'Risk Level'
   },
   {
     id: 'manual-report',
@@ -45,8 +45,8 @@ const problems = [
     icon: FileSpreadsheet,
     before: 'สิ้นเดือนต้องมานั่งรวมไฟล์ Excel จากหลายแผนก ข้อมูลไม่อัปเดตแบบ Real-time และเสี่ยงต่อการใส่ข้อมูลผิดพลาด',
     impact: 'กว่าผู้บริหารจะเห็นภาพรวมของธุรกิจก็ช้าเกินไป ทำให้ตัดสินใจทางธุรกิจและปรับกลยุทธ์ไม่ทันคู่แข่ง',
-    stat: '3 Days',
-    statLabel: 'Wasted Time'
+    stat: 'High',
+    statLabel: 'Impact'
   },
   {
     id: 'guesswork-marketing',
@@ -56,7 +56,7 @@ const problems = [
     icon: Target,
     before: 'ทำแคมเปญโดยไม่มี Data สนับสนุน ไม่รู้พฤติกรรมลูกค้าเชิงลึก ยิงโฆษณาไปหาทุกคนด้วยข้อความเดียวกัน',
     impact: 'สิ้นเปลืองงบประมาณ Conversion ต่ำ และไม่สามารถดึงดูดลูกค้าที่มีโอกาสซื้อสูงได้จริง',
-    stat: '70%',
+    stat: 'High',
     statLabel: 'Wasted Spend'
   },
   {
@@ -162,22 +162,7 @@ export default function ProblemView({ onTransform, onBack }) {
                         {prob.title}
                       </h3>
                     </div>
-                    {/* Expandable subtitle */}
-                    <AnimatePresence>
-                      {isActive && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3 }}
-                          className="overflow-hidden"
-                        >
-                          <p className="mt-1 text-sm font-medium text-red-600/80 dark:text-red-400/80">
-                            {prob.subtitle}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+
                   </div>
                   
                   {isActive && (

@@ -72,7 +72,7 @@ const features = {
     bullets: [
       { icon: Globe, text: 'Business as a Platform for Change: ทำธุรกิจเพื่อสังคม' },
       { icon: Users, text: 'Trailblazer: ชุมชนที่เน้นการแบ่งปันความรู้' },
-      { icon: Heart, text: '1-1-1 Model: แบ่งเวลา ผลิตภัณฑ์ และกำไร 1%' },
+      { icon: Heart, text: '1-1-1 Model: 1% ของพนักงาน ของส่วนผู้ถือหุ้น และของผลิตภัณฑ์ให้กับองค์กรไม่แสวงหาผลกําไร' },
     ],
   },
   data360: {
@@ -85,7 +85,7 @@ const features = {
     accentTo: '#60A5FA',
     image: imgData360,
     bullets: [
-      { icon: Share2, text: 'Data Cloud: เชื่อมต่อข้อมูลจากทุกแหล่งแบบ Real-time' },
+      { icon: Share2, text: 'Data Cloud: เชื่อมต่อข้อมูลจากทุกแหล่งแบบ Real-time ทั้งข้อมูลที่มีโครงสร้างและไม่มีโครงสร้าง' },
       { icon: Search, text: 'Identity Resolution: ระบุตัวตนลูกค้าข้ามแพลตฟอร์ม' },
       { icon: Sparkles, text: 'Insights & Analytics: วิเคราะห์พฤติกรรมลูกค้าเชิงลึก' },
     ],

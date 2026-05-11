@@ -46,7 +46,7 @@ export default function PreProblemView({ onNext, onBack }) {
 
       <motion.div variants={itemV} className="text-center mb-16 z-10 mt-10 md:mt-0">
         <h1 className="text-3xl md:text-5xl font-extrabold text-sf-navy dark:text-white mb-4">
-          Before Salesforce
+          The Business & Customer Landscape
         </h1>
         <p className="text-sf-text-muted dark:text-gray-400 max-w-xl mx-auto">
           ธุรกิจและลูกค้าอยู่ในระบบเดียวกัน แต่ข้อมูลและประสบการณ์ยังไม่เชื่อมกันจริง
@@ -54,7 +54,7 @@ export default function PreProblemView({ onNext, onBack }) {
       </motion.div>
 
       <div className="relative flex flex-row items-center justify-between w-full max-w-6xl gap-4 md:gap-10 z-10 px-2 md:px-4">
-        
+
         {/* Business Side */}
         <motion.div variants={itemV} className="flex flex-col items-center flex-1 min-w-0">
           <span className="mb-3 text-[11px] md:text-xs font-extrabold tracking-[0.14em] uppercase text-sf-blue dark:text-cyan-400">
@@ -79,7 +79,7 @@ export default function PreProblemView({ onNext, onBack }) {
         <div className="absolute top-1/2 left-[22%] right-[22%] -translate-y-1/2 border-t-2 border-dashed border-gray-300 dark:border-gray-600 -z-10" />
 
         {/* The Problem (Center Button) */}
-        <motion.div 
+        <motion.div
           className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20"
           variants={itemV}
         >
