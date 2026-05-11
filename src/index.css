@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ═══════════════════════════════════════════════════════════════
+   SALESFORCE 101 — DESIGN SYSTEM
+   ═══════════════════════════════════════════════════════════════ */
+
+@theme {
+  --color-sf-blue: #00A1E0;
+  --color-sf-blue-dark: #0077B5;
+  --color-sf-blue-light: #B4E1FA;
+  --color-sf-navy: #032D60;
+  --color-sf-purple: #9B59B6;
+  --color-sf-teal: #1ECBE1;
+  --color-sf-green: #04844B;
+  --color-sf-orange: #FF6D2E;
+  --color-sf-red: #E74C3C;
+  --color-sf-red-muted: #C0392B;
+  --color-sf-gray: #6B7280;
+  --color-sf-gray-light: #D1D5DB;
+  --color-sf-bg: #F4F6F9;
+  --color-sf-card: #FFFFFF;
+  --color-sf-text: #181818;
+  --color-sf-text-muted: #6B7280;
+  --color-chaos-bg: #F0F0F3;
+  --font-family-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BASE
+   ═══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0; padding: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  font-family: var(--font-family-sans);
+  background: var(--color-sf-bg);
+  color: var(--color-sf-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   KEYFRAMES
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Chaotic float for STATE 1 cards */
+@keyframes chaos-float-1 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(4px, -6px) rotate(1deg); }
+  50%  { transform: translate(-3px, 4px) rotate(-0.5deg); }
+  75%  { transform: translate(5px, 2px) rotate(0.8deg); }
+}
+@keyframes chaos-float-2 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(-5px, 3px) rotate(-1deg); }
+  50%  { transform: translate(4px, -5px) rotate(0.6deg); }
+  75%  { transform: translate(-2px, -3px) rotate(-0.4deg); }
+}
+@keyframes chaos-float-3 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(3px, 5px) rotate(0.7deg); }
+  50%  { transform: translate(-6px, -2px) rotate(-1deg); }
+  75%  { transform: translate(2px, -4px) rotate(0.3deg); }
+}
+
+/* Broken line flicker */
+@keyframes line-flicker {
+  0%, 100% { opacity: 0.3; }
+  15% { opacity: 0.7; }
+  30% { opacity: 0.2; }
+  50% { opacity: 0.6; }
+  70% { opacity: 0.15; }
+  85% { opacity: 0.5; }
+}
+
+/* Warning badge pulse */
+@keyframes warn-pulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Hub pulse ring */
+@keyframes hub-ring {
+  0%   { transform: scale(1);   opacity: 0.5; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Orbit glow line dash */
+@keyframes orbit-dash {
+  0%   { stroke-dashoffset: 20; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Orbit node gentle float */
+@keyframes node-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Particle float */
+@keyframes particle-drift {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0.15; }
+  50% { transform: translateY(-20px) translateX(8px); opacity: 0.4; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SCROLLBAR
+   ═══════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,161,224,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,161,224,0.5); }
