@@ -291,7 +291,7 @@ const features = {
   },
   adminsecurity: {
     id: 'adminsecurity',
-    title: 'Admin & Security',
+    title: 'Social & Security',
     subtitle: 'การควบคุมและความปลอดภัย',
     description: 'เกราะป้องกันและการวิเคราะห์ (Security Layers, Reports, Chatter, Trusted Advisor)',
     icon: ShieldCheck,
