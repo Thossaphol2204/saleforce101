@@ -132,6 +132,12 @@ export default function PreProblemView({ onNext, onBack }) {
               className="w-full h-48 object-contain rounded-xl border border-blue-100 dark:border-blue-800/50 mb-3 bg-white"
             />
             <div className="text-xs md:text-sm text-gray-600 dark:text-gray-300 leading-relaxed space-y-2.5 pb-6">
+              <p className="font-semibold text-sf-navy dark:text-white">แต่การทำงานแยกเป็นแผนก:</p>
+              <ul className="list-disc pl-4 space-y-1">
+                <li>ฝ่ายขาย</li>
+                <li>การตลาด</li>
+                <li>บริการลูกค้าใช้ข้อมูลคนละชุด ทำให้ติดตามลูกค้าไม่ต่อเนื่อง งานซ้ำซ้อน และตัดสินใจช้า</li>
+              </ul>
               <p className="font-semibold text-sf-navy dark:text-white">ธุรกิจในปัจจุบันมีความสัมพันธ์กับลูกค้าแบบ:</p>
               <ul className="list-disc pl-4 space-y-1">
                 <li>ไม่เน้นแค่ปิดการขาย แต่เน้นความพึงพอใจเพื่อสร้าง Loyalty และ Brand Advocate</li>
@@ -143,12 +149,6 @@ export default function PreProblemView({ onNext, onBack }) {
                 <li>Subscription</li>
                 <li>Co-Creation</li>
                 <li>Community-Based</li>
-              </ul>
-              <p className="font-semibold text-sf-navy dark:text-white">แต่การทำงานแยกเป็นแผนก:</p>
-              <ul className="list-disc pl-4 space-y-1">
-                <li>ฝ่ายขาย</li>
-                <li>การตลาด</li>
-                <li>บริการลูกค้าใช้ข้อมูลคนละชุด ทำให้ติดตามลูกค้าไม่ต่อเนื่อง งานซ้ำซ้อน และตัดสินใจช้า</li>
               </ul>
             </div>
           </motion.div>

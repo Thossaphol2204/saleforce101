@@ -60,23 +60,12 @@ const insights = [
       { icon: Award, text: 'Best Practices จากบริษัทชั้นนำทั่วโลก' },
     ],
   },
-  {
-    id: 'challenges',
-    num: '04',
-    title: 'ความท้าทายและการนำไปใช้จริง',
-    icon: Users,
-    color: '#DC2626',
-    bullets: [
-      { icon: Users, text: 'Change Management: ปรับ "คน" และ "กระบวนการ" ให้เข้ากับระบบ' },
-      { icon: Rocket, text: 'เริ่มจาก Small Win ที่เห็นผลเร็ว แล้วค่อยขยาย' },
-    ],
-  },
 ]
 
 const exampleImages = [
-  { id: 'ex1', image: example1, title: 'Salesforce Dashboard' },
-  { id: 'ex2', image: example2, title: 'Salesforce Workflow' },
-  { id: 'ex3', image: example3, title: 'Salesforce Interface' },
+  { id: 'ex1', image: example1, title: 'Salesforce Example' },
+  { id: 'ex2', image: example2, title: 'Salesforce Example' },
+  { id: 'ex3', image: example3, title: 'Salesforce Example' },
   { id: 'ex4', image: example4, title: 'Salesforce Example' },
 ]
 
